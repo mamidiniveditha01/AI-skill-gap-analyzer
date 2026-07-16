@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% import '_icons.html' as icons %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Skill Gap Analyzer{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <div class="app-background"></div>
+
+    <div class="auth-shell">
+        <div class="auth-grid">
+            <section class="auth-showcase">
+                <div class="brand-mark">
+                    {{ icons.icon('logo', size=26) }}
+                    <span>AI Skill Gap Analyzer</span>
+                </div>
+
+                <div>
+                    <h2>{% block showcase_headline %}Welcome back! Let's level up your skills 🚀{% endblock %}</h2>
+                    <p class="lead">{% block showcase_lead %}Track your progress, close skill gaps, and unlock your next career milestone — one quest at a time.{% endblock %}</p>
+                </div>
+
+                <div class="showcase-stats">
+                    <div class="showcase-stat">{{ icons.icon('trophy', size=18) }} 7 career paths</div>
+                    <div class="showcase-stat">{{ icons.icon('book', size=18) }} 200+ courses</div>
+                    <div class="showcase-stat">{{ icons.icon('rocket', size=18) }} Instant analysis</div>
+                </div>
+            </section>
+
+            <section class="auth-card">
+                {% block content %}{% endblock %}
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

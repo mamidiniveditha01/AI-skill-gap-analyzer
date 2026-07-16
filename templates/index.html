@@ -1,0 +1,568 @@
+{% extends "base.html" %}
+{% import '_icons.html' as icons %}
+
+{% block title %}Dashboard · AI Skill Gap Analyzer{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ============ WELCOME HERO ============ -->
+<section class="hero-card card">
+    <div class="hero-text">
+        <span class="pill-tag">{{ icons.icon('star', size=15) }} Player Level {{ 1 + (match_percentage // 20) if job else 1 }}</span>
+        <h1>Welcome back, {{ user_name or 'Explorer' }}! 👋</h1>
+        <p>Ready to close another skill gap? Pick a target role below and let's see where you stand.</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-value">{{ match_percentage if job else 0 }}%</span>
+                <span class="hero-stat-label">Skill Match</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">{{ matched|length if job else 0 }}</span>
+                <span class="hero-stat-label">Skills Matched</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">{{ missing|length if job else 0 }}</span>
+                <span class="hero-stat-label">Skills To Learn</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-illustration-frame">
+        <img class="hero-illustration" src="{{ url_for('static', filename='images/illustrations/study-tablet.png') }}" alt="">
+    </div>
+</section>
+
+<!-- ============ SKILL ANALYSIS + UPLOAD RESUME ============ -->
+<section class="section-block" id="skill-analysis">
+    <div class="section-heading">
+        {{ icons.icon('target', size=22) }}
+        <h2>Skill Analysis</h2>
+    </div>
+    <div class="card">
+        <form method="POST" action="/" id="skillForm" enctype="multipart/form-data">
+            <div class="field">
+                <label>{{ icons.icon('compass', size=16) }} Select Your Target Job Role</label>
+                <div class="custom-dropdown" id="jobDropdown">
+                    <div class="dropdown-trigger" tabindex="0">
+                        <span id="selectedJob">-- Choose a Job Role --</span>
+                        <span class="dropdown-arrow">{{ icons.icon('chevron', size=16) }}</span>
+                    </div>
+                    <div class="dropdown-list" id="jobList">
+                        <div class="dropdown-item" data-value="">-- Choose a Job Role --</div>
+                        {% for job_role in jobs %}
+                        <div class="dropdown-item" data-value="{{ job_role }}" {% if job == job_role %}data-selected="true"{% endif %}>{{ job_role }}</div>
+                        {% endfor %}
+                    </div>
+                    <select name="job" id="job" required style="display: none;">
+                        <option value="">-- Choose a Job Role --</option>
+                        {% for job_role in jobs %}
+                        <option value="{{ job_role }}" {% if job == job_role %}selected{% endif %}>{{ job_role }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="skills">{{ icons.icon('star', size=16) }} Enter Your Skills with Proficiency Level</label>
+                <div class="input-wrap">
+                    <input type="text" name="skills" id="skills"
+                        placeholder="e.g., Python - Advanced, SQL - Intermediate, JavaScript - Beginner"
+                        value="{{ request.form.get('skills', '') }}">
+                </div>
+                <small class="hint">Format: Skill - Level (Beginner/Intermediate/Advanced). Separate with commas.</small>
+            </div>
+
+            <div class="field" id="upload-resume">
+                <label for="resume">{{ icons.icon('upload', size=16) }} Upload Resume (Optional — PDF only)</label>
+                <div class="resume-drop">
+                    {{ icons.icon('upload', size=28) }}
+                    <span>Drag &amp; drop your PDF here, or click to browse</span>
+                    <input type="file" name="resume" id="resume" accept=".pdf" class="file-input">
+                </div>
+                <small class="hint">Upload your resume to auto-detect skills mentioned in it.</small>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    {{ icons.icon('rocket', size=18) }} Analyze My Skills
+                </button>
+                <button type="button" class="btn btn-ghost" onclick="resetForm()">
+                    {{ icons.icon('refresh', size=18) }} Reset
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% if job %}
+<div class="results-section">
+
+    <!-- ============ MATCH RESULT ============ -->
+    <section class="card result-card">
+        <h2>{{ icons.icon('analytics', size=20) }} Skill Match Analysis for {{ job }}</h2>
+
+        {% if badge %}
+        <div class="badge-container">
+            <div class="readiness-badge {{ badge.class }}">
+                <span class="badge-emoji">{{ badge.emoji }}</span>
+                <span class="badge-text">{{ badge.text }}</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="percentage-container">
+            <div class="percentage-circle">
+                <svg width="200" height="200">
+                    <circle cx="100" cy="100" r="90" class="circle-bg"></circle>
+                    <circle cx="100" cy="100" r="90" class="circle-progress"
+                            style="stroke-dashoffset: {{ 565 - (565 * match_percentage / 100) }};"></circle>
+                </svg>
+                <div class="percentage-text">
+                    <span class="percentage-number">{{ match_percentage }}%</span>
+                    <span class="percentage-label">Match</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar">
+                <div class="progress-fill" style="--fill: {{ match_percentage / 100 }};">
+                    <span class="progress-text">{{ match_percentage }}% Skills Matched</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if detected_skills %}
+    <section class="card result-card">
+        <h3>{{ icons.icon('upload', size=18) }} Skills Detected from Resume ({{ detected_skills|length }})</h3>
+        <div class="skills-grid">
+            {% for skill in detected_skills %}
+            <div class="skill-badge detected">{{ icons.icon('check', size=14) }} {{ skill }}</div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if matched %}
+    <section class="card result-card">
+        <h3>{{ icons.icon('check', size=18) }} Your Matched Skills ({{ matched|length }})</h3>
+        <div class="skills-grid">
+            {% for skill in matched %}
+            {% if skill is mapping %}
+            <div class="skill-badge matched">{{ skill.name }} <span class="skill-level">({{ skill.level }})</span></div>
+            {% else %}
+            <div class="skill-badge matched">{{ skill }}</div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if missing %}
+    <section class="card result-card">
+        <h3>{{ icons.icon('warning', size=18) }} Skills You Need to Learn ({{ missing|length }})</h3>
+        <div class="skills-grid">
+            {% for skill in missing %}
+            <div class="skill-badge missing">{{ skill }}</div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ============ LEARNING ROADMAP ============ -->
+    <section class="section-block" id="roadmap">
+        <div class="section-heading">
+            {{ icons.icon('route', size=22) }}
+            <h2>Your Personalized Learning Roadmap</h2>
+        </div>
+        <div class="card result-card">
+            <p class="roadmap-intro">Follow this comprehensive step-by-step guide to master all required skills for {{ job }}</p>
+
+            {% if missing %}
+            <div class="total-time-card">
+                <div class="time-icon">{{ icons.icon('route', size=26) }}</div>
+                <div class="time-content">
+                    <h4>Total Estimated Learning Time</h4>
+                    <p class="time-value">
+                    {% set total_weeks = 0 %}
+                    {% for skill in missing %}
+                        {% if skill in courses_data %}
+                            {% set roadmap_info = courses_data[skill] %}
+                            {% if roadmap_info.duration %}
+                            {% set duration_str = roadmap_info.duration %}
+                            {% if 'week' in duration_str.lower() %}
+                                {% set weeks_str = duration_str.split()[0] %}
+                                {% set weeks = weeks_str|int %}
+                                {% set total_weeks = total_weeks + weeks %}
+                            {% elif 'month' in duration_str.lower() %}
+                                {% set months_str = duration_str.split()[0] %}
+                                {% set months = months_str|int %}
+                                {% set total_weeks = total_weeks + (months * 4) %}
+                            {% elif 'hour' in duration_str.lower() %}
+                                {% set hours_str = duration_str.split()[0] %}
+                                {% set hours = hours_str|int %}
+                                {% set total_weeks = total_weeks + ((hours // 10)|int) %}
+                            {% elif '-' in duration_str %}
+                                {% set weeks_str = duration_str.split('-')[0].strip().split()[0] %}
+                                {% set weeks = weeks_str|int %}
+                                {% set total_weeks = total_weeks + weeks %}
+                            {% else %}
+                                {% set total_weeks = total_weeks + 4 %}
+                            {% endif %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                        {% if total_weeks >= 52 %}
+                            {{ (total_weeks / 52)|round(1) }} years ({{ total_weeks }} weeks)
+                        {% elif total_weeks >= 12 %}
+                            {{ (total_weeks / 4)|round(1) }} months ({{ total_weeks }} weeks)
+                        {% else %}
+                            {{ total_weeks }} weeks
+                        {% endif %}
+                    </p>
+                    <small>Based on 10-15 hours of study per week</small>
+                </div>
+            </div>
+
+            <div class="roadmap">
+                {% for skill in missing %}
+                <div class="roadmap-step-detailed">
+                    <div class="step-number-large">{{ loop.index }}</div>
+                    <div class="step-content-detailed">
+                        <div class="step-header-row">
+                            <h4 class="step-title">{{ skill }}</h4>
+                            <div class="step-badges">
+                                {% if skill in courses_data %}
+                                    <span class="badge-duration">{{ icons.icon('route', size=14) }} {{ courses_data[skill].duration }}</span>
+                                    <span class="badge-difficulty badge-{{ courses_data[skill].difficulty.lower() }}">{{ courses_data[skill].difficulty }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {% if skill in courses_data %}
+                        <p class="step-description">{{ courses_data[skill].description }}</p>
+
+                        <div class="step-topics">
+                            <h5>{{ icons.icon('book', size=15) }} Key Topics to Master:</h5>
+                            <ul class="topics-list">
+                                {% for topic in courses_data[skill].topics %}
+                                <li>{{ topic }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <div class="step-resources">
+                            <h5>{{ icons.icon('compass', size=15) }} Recommended Learning Resources:</h5>
+                            <ul class="resources-list">
+                                {% for resource in courses_data[skill].resources %}
+                                <li>{{ resource }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <div class="learning-path">
+                            <h5>{{ icons.icon('target', size=15) }} Learning Path:</h5>
+                            <div class="path-steps">
+                                <div class="path-step"><span class="path-icon">1</span><span>Start with fundamentals and basic concepts</span></div>
+                                <div class="path-step"><span class="path-icon">2</span><span>Practice with hands-on exercises and projects</span></div>
+                                <div class="path-step"><span class="path-icon">3</span><span>Build real-world projects to solidify knowledge</span></div>
+                                <div class="path-step"><span class="path-icon">4</span><span>Review and master advanced concepts</span></div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <p class="step-description">Master this essential skill to advance your career as a {{ job }}. Focus on practical applications and hands-on projects.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ============ RECOMMENDATIONS ============ -->
+    <section class="section-block" id="recommendations">
+        <div class="section-heading">
+            {{ icons.icon('compass', size=22) }}
+            <h2>Recommendations</h2>
+        </div>
+
+        {% if courses %}
+        <div class="card result-card">
+            <h3>{{ icons.icon('book', size=18) }} Recommended Courses</h3>
+            <div class="courses-container">
+                {% for course in courses %}
+                <div class="course-card">
+                    <div class="course-header">
+                        <span class="course-skill-tag">{{ course.skill }}</span>
+                        <span class="course-level {{ course.level.lower().replace(' ', '-') }}">{{ course.level }}</span>
+                    </div>
+                    <h4 class="course-title">{{ course.name }}</h4>
+                    <div class="course-details">
+                        <span class="course-platform">{{ icons.icon('book', size=14) }} {{ course.platform }}</span>
+                        <span class="course-duration">{{ icons.icon('route', size=14) }} {{ course.duration }}</span>
+                    </div>
+                    <a href="{{ course.link }}" target="_blank" class="course-link">View Course {{ icons.icon('chevron', size=14) }}</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if tips %}
+        <div class="card result-card tips-card">
+            <h3>{{ icons.icon('star', size=18) }} Career Tips for {{ job }}</h3>
+            <ul class="tips-list">
+                {% for tip in tips %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if opportunities %}
+        <div class="card result-card opportunities-card">
+            <h3>{{ icons.icon('rocket', size=18) }} Career Opportunities for You</h3>
+            <p class="opportunities-intro">Based on your {{ match_percentage }}% match, you can apply for:</p>
+            <div class="opportunities-grid">
+                {% for opportunity in opportunities %}
+                <div class="opportunity-badge">{{ icons.icon('target', size=14) }} {{ opportunity }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card result-card download-card">
+            <h3>{{ icons.icon('download', size=18) }} Download Your Skill Gap Report</h3>
+            <p>Get a comprehensive PDF report with all your analysis results</p>
+            <form method="POST" action="/download-report" style="margin-top: 20px;">
+                <input type="hidden" name="job" value="{{ job }}">
+                <input type="hidden" name="match_percentage" value="{{ match_percentage }}">
+                <input type="hidden" name="matched" value='{{ matched|tojson }}'>
+                <input type="hidden" name="missing" value='{{ missing|tojson }}'>
+                <input type="hidden" name="opportunities" value='{{ opportunities|tojson }}'>
+                <input type="hidden" name="tips" value='{{ tips|tojson }}'>
+                <input type="hidden" name="badge" value='{{ badge|tojson }}'>
+                <button type="submit" class="btn btn-yellow">{{ icons.icon('download', size=18) }} Download PDF Report</button>
+            </form>
+        </div>
+    </section>
+
+    {% else %}
+    <section class="card result-card success-card">
+        <h2>{{ icons.icon('trophy', size=22) }} Congratulations!</h2>
+        <p>You already have all the required skills for <strong>{{ job }}</strong>!</p>
+        <p>You're ready to apply for this role. Keep learning and stay updated with industry trends.</p>
+    </section>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- ============ ANALYTICS ============ -->
+<section class="section-block" id="analytics">
+    <div class="section-heading">
+        {{ icons.icon('analytics', size=22) }}
+        <h2>Analytics</h2>
+    </div>
+    <div class="card">
+        {% if job %}
+        <div class="analytics-grid">
+            <div class="analytics-bar-row">
+                <span class="analytics-bar-label">Matched</span>
+                <div class="analytics-bar-track"><div class="analytics-bar-fill matched" style="--fill: {{ matched|length / ((matched|length + missing|length) or 1) }};"></div></div>
+                <span class="analytics-bar-value">{{ matched|length }}</span>
+            </div>
+            <div class="analytics-bar-row">
+                <span class="analytics-bar-label">Missing</span>
+                <div class="analytics-bar-track"><div class="analytics-bar-fill missing" style="--fill: {{ missing|length / ((matched|length + missing|length) or 1) }};"></div></div>
+                <span class="analytics-bar-value">{{ missing|length }}</span>
+            </div>
+            <div class="analytics-bar-row">
+                <span class="analytics-bar-label">Overall Match</span>
+                <div class="analytics-bar-track"><div class="analytics-bar-fill overall" style="--fill: {{ match_percentage / 100 }};"></div></div>
+                <span class="analytics-bar-value">{{ match_percentage }}%</span>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty-hint">{{ icons.icon('analytics', size=18) }} Run a skill analysis to see your personalized charts here.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section class="section-block" id="achievements">
+    <div class="section-heading">
+        {{ icons.icon('trophy', size=22) }}
+        <h2>Achievements</h2>
+    </div>
+    <div class="card">
+        <div class="achievements-grid">
+            <div class="achievement-badge {{ 'unlocked' if job else '' }}">
+                {{ icons.icon('rocket', size=26) }}
+                <span>First Analysis</span>
+            </div>
+            <div class="achievement-badge {{ 'unlocked' if resume_uploaded else '' }}">
+                {{ icons.icon('upload', size=26) }}
+                <span>Resume Uploaded</span>
+            </div>
+            <div class="achievement-badge {{ 'unlocked' if job and matched|length >= 5 else '' }}">
+                {{ icons.icon('star', size=26) }}
+                <span>5+ Skills Matched</span>
+            </div>
+            <div class="achievement-badge {{ 'unlocked' if job and match_percentage >= 61 else '' }}">
+                {{ icons.icon('medal', size=26) }}
+                <span>Job Ready</span>
+            </div>
+            <div class="achievement-badge {{ 'unlocked' if job and match_percentage >= 81 else '' }}">
+                {{ icons.icon('flame', size=26) }}
+                <span>Industry Ready</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="section-block" id="profile">
+    <div class="section-heading">
+        {{ icons.icon('user', size=22) }}
+        <h2>Profile</h2>
+    </div>
+    <div class="card profile-card">
+        <span class="avatar-circle avatar-lg" data-initials>{{ (user_name or 'S')[0]|upper }}</span>
+        <div class="profile-info">
+            <h3>{{ user_name or 'Student' }}</h3>
+            <p>{{ user_email or '' }}</p>
+            <div class="field">
+                <label for="displayNameInput">Display name</label>
+                <div class="input-wrap">
+                    {{ icons.icon('user', size=16) }}
+                    <input type="text" id="displayNameInput" placeholder="How should we greet you?">
+                </div>
+                <small class="hint">Saved on this device only — doesn't change your account name.</small>
+            </div>
+            <button class="btn btn-teal" id="saveProfileBtn">{{ icons.icon('check', size=16) }} Save</button>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="section-block" id="settings">
+    <div class="section-heading">
+        {{ icons.icon('settings', size=22) }}
+        <h2>Settings</h2>
+    </div>
+    <div class="card">
+        <div class="setting-row">
+            <div>
+                <h4>{{ icons.icon('bell', size=16) }} Learning reminders</h4>
+                <p class="setting-desc">Show a nudge notification when you haven't analyzed in a while.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="settingReminders" checked><span class="switch-track"></span></label>
+        </div>
+        <div class="setting-row">
+            <div>
+                <h4>{{ icons.icon('star', size=16) }} Accent color</h4>
+                <p class="setting-desc">Personalize your dashboard highlight color.</p>
+            </div>
+            <div class="accent-swatches">
+                <button class="accent-swatch" data-accent="blue" style="background:#2f6fed" aria-label="Blue"></button>
+                <button class="accent-swatch" data-accent="teal" style="background:#14b8a6" aria-label="Teal"></button>
+                <button class="accent-swatch" data-accent="yellow" style="background:#ffc93c" aria-label="Yellow"></button>
+            </div>
+        </div>
+        <div class="setting-row">
+            <div>
+                <h4>{{ icons.icon('logout', size=16) }} Log out of this device</h4>
+                <p class="setting-desc">End your current session.</p>
+            </div>
+            <a href="{{ url_for('logout') }}" class="btn btn-ghost">{{ icons.icon('logout', size=16) }} Logout</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdown = document.getElementById('jobDropdown');
+    const trigger = dropdown.querySelector('.dropdown-trigger');
+    const list = document.getElementById('jobList');
+    const selectedSpan = document.getElementById('selectedJob');
+    const hiddenSelect = document.getElementById('job');
+    const items = document.querySelectorAll('.dropdown-item');
+
+    trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        list.classList.toggle('open');
+    });
+
+    items.forEach(item => {
+        item.addEventListener('click', function () {
+            const value = this.dataset.value;
+            const text = this.textContent;
+            selectedSpan.textContent = text;
+            selectedSpan.dataset.value = value;
+            hiddenSelect.value = value;
+            items.forEach(i => i.classList.remove('selected'));
+            this.classList.add('selected');
+            list.classList.remove('open');
+        });
+    });
+
+    document.addEventListener('click', function () {
+        list.classList.remove('open');
+    });
+
+    trigger.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            list.classList.toggle('open');
+        }
+    });
+
+    const initialSelected = document.querySelector('.dropdown-item[data-selected="true"]');
+    if (initialSelected) {
+        selectedSpan.textContent = initialSelected.textContent;
+        hiddenSelect.value = initialSelected.dataset.value;
+        initialSelected.classList.add('selected');
+    }
+
+    const badges = document.querySelectorAll('.skill-badge');
+    badges.forEach((badge, index) => {
+        setTimeout(() => {
+            badge.style.opacity = '1';
+            badge.style.transform = 'translateY(0)';
+        }, index * 50);
+    });
+
+    const resumeInput = document.getElementById('resume');
+    const resumeDrop = document.querySelector('.resume-drop');
+    if (resumeInput && resumeDrop) {
+        resumeInput.addEventListener('change', function () {
+            const label = resumeDrop.querySelector('span');
+            if (this.files.length) {
+                label.textContent = this.files[0].name;
+                resumeDrop.classList.add('has-file');
+            }
+        });
+    }
+
+    {% if job %}
+    window.addEventListener('load', function () {
+        const resultsSection = document.querySelector('.results-section');
+        if (resultsSection) {
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+    {% endif %}
+});
+
+function resetForm() {
+    document.getElementById('skillForm').reset();
+    document.getElementById('selectedJob').textContent = '-- Choose a Job Role --';
+    document.querySelectorAll('.dropdown-item').forEach(i => i.classList.remove('selected'));
+    window.location.href = '/';
+}
+</script>
+{% endblock %}

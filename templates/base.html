@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% import '_icons.html' as icons %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Skill Gap Analyzer{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="app-background"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                {{ icons.icon('logo', size=26) }}
+                <span>Skill Gap<br><small>Analyzer</small></span>
+                <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">{{ icons.icon('close', size=20) }}</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#top" class="nav-link" data-nav="top">{{ icons.icon('dashboard') }} <span>Dashboard</span></a>
+                <a href="#skill-analysis" class="nav-link" data-nav="skill-analysis">{{ icons.icon('target') }} <span>Skill Analysis</span></a>
+                <a href="#upload-resume" class="nav-link" data-nav="upload-resume">{{ icons.icon('upload') }} <span>Upload Resume</span></a>
+                <a href="#recommendations" class="nav-link" data-nav="recommendations">{{ icons.icon('compass') }} <span>Recommendations</span></a>
+                <a href="#roadmap" class="nav-link" data-nav="roadmap">{{ icons.icon('route') }} <span>Learning Roadmap</span></a>
+                <a href="#analytics" class="nav-link" data-nav="analytics">{{ icons.icon('analytics') }} <span>Analytics</span></a>
+                <a href="#achievements" class="nav-link" data-nav="achievements">{{ icons.icon('trophy') }} <span>Achievements</span></a>
+                <a href="#profile" class="nav-link" data-nav="profile">{{ icons.icon('user') }} <span>Profile</span></a>
+                <a href="#settings" class="nav-link" data-nav="settings">{{ icons.icon('settings') }} <span>Settings</span></a>
+            </nav>
+
+            <a href="{{ url_for('logout') }}" class="nav-link nav-logout">{{ icons.icon('logout') }} <span>Logout</span></a>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <button class="hamburger" id="sidebarOpen" aria-label="Open menu">{{ icons.icon('menu', size=22) }}</button>
+                <div class="topbar-title">
+                    <h4>{% block page_title %}Dashboard{% endblock %}</h4>
+                </div>
+                <div class="topbar-actions">
+                    <div class="streak-pill" title="Learning streak">
+                        {{ icons.icon('flame', size=17) }} <span id="streakCount">1</span>
+                    </div>
+                    <button class="icon-btn" id="bellBtn" aria-label="Notifications">
+                        {{ icons.icon('bell', size=20) }}
+                        <span class="dot"></span>
+                    </button>
+                    <div class="notif-panel" id="notifPanel">
+                        <p class="notif-title">Notifications</p>
+                        <div class="notif-item">{{ icons.icon('trophy', size=16) }} New badge unlocked this week!</div>
+                        <div class="notif-item">{{ icons.icon('book', size=16) }} 3 fresh courses added to your roadmap.</div>
+                        <div class="notif-item">{{ icons.icon('flame', size=16) }} Keep your streak alive — analyze today!</div>
+                    </div>
+                    <button class="user-chip" id="userChip">
+                        <span class="avatar-circle" data-initials>{{ (user_name or 'S')[0]|upper }}</span>
+                        <span class="user-chip-name">{{ user_name or 'Student' }}</span>
+                        {{ icons.icon('chevron', size=16) }}
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <a href="#profile">{{ icons.icon('user', size=16) }} Profile</a>
+                        <a href="#settings">{{ icons.icon('settings', size=16) }} Settings</a>
+                        <a href="{{ url_for('logout') }}">{{ icons.icon('logout', size=16) }} Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content" id="top">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

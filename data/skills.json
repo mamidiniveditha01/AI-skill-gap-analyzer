@@ -1,0 +1,522 @@
+{
+  "Data Analyst": {
+    "skills": ["Python", "SQL", "Excel", "Power BI", "Statistics", "Data Visualization"],
+    "roadmap": {
+      "Python": {
+        "duration": "4-6 weeks",
+        "difficulty": "Beginner",
+        "description": "Learn Python basics, pandas, numpy for data manipulation",
+        "resources": [
+          "Python for Data Analysis by Wes McKinney",
+          "Coursera: Python for Everybody",
+          "DataCamp: Python Fundamentals"
+        ],
+        "topics": ["Variables & Data Types", "Pandas & NumPy", "Data Cleaning", "File Handling"]
+      },
+      "SQL": {
+        "duration": "3-4 weeks",
+        "difficulty": "Beginner",
+        "description": "Master database queries, joins, aggregations, and subqueries",
+        "resources": [
+          "Mode Analytics SQL Tutorial",
+          "SQLZoo Interactive Exercises",
+          "Udacity: SQL for Data Analysis"
+        ],
+        "topics": ["SELECT Queries", "JOINs", "GROUP BY & Aggregations", "Window Functions"]
+      },
+      "Excel": {
+        "duration": "2-3 weeks",
+        "difficulty": "Beginner",
+        "description": "Advanced Excel functions, pivot tables, and data analysis",
+        "resources": [
+          "Excel Skills for Business (Coursera)",
+          "Chandoo.org Excel Tutorials",
+          "Microsoft Excel Training"
+        ],
+        "topics": ["Formulas & Functions", "Pivot Tables", "VLOOKUP/XLOOKUP", "Data Visualization"]
+      },
+      "Power BI": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Create interactive dashboards and business intelligence reports",
+        "resources": [
+          "Microsoft Power BI Documentation",
+          "Udemy: Power BI A-Z",
+          "Guy in a Cube YouTube Channel"
+        ],
+        "topics": ["Data Modeling", "DAX Formulas", "Visualizations", "Dashboard Design"]
+      },
+      "Statistics": {
+        "duration": "4-6 weeks",
+        "difficulty": "Intermediate",
+        "description": "Statistical concepts for data analysis and hypothesis testing",
+        "resources": [
+          "Khan Academy: Statistics & Probability",
+          "StatQuest YouTube Channel",
+          "Think Stats by Allen Downey"
+        ],
+        "topics": ["Descriptive Statistics", "Probability", "Hypothesis Testing", "Regression Analysis"]
+      },
+      "Data Visualization": {
+        "duration": "2-3 weeks",
+        "difficulty": "Intermediate",
+        "description": "Create compelling visualizations using Matplotlib, Seaborn, Tableau",
+        "resources": [
+          "Storytelling with Data by Cole Nussbaumer",
+          "Tableau Public Gallery",
+          "Python Graph Gallery"
+        ],
+        "topics": ["Chart Types", "Design Principles", "Matplotlib/Seaborn", "Tableau Basics"]
+      }
+    }
+  },
+  "Web Developer": {
+    "skills": ["HTML", "CSS", "JavaScript", "React", "Node.js", "Database"],
+    "roadmap": {
+      "HTML": {
+        "duration": "1-2 weeks",
+        "difficulty": "Beginner",
+        "description": "Learn HTML5 structure, semantic tags, forms, and accessibility",
+        "resources": [
+          "MDN Web Docs: HTML",
+          "freeCodeCamp: Responsive Web Design",
+          "W3Schools HTML Tutorial"
+        ],
+        "topics": ["Semantic HTML", "Forms & Inputs", "Multimedia Elements", "Accessibility"]
+      },
+      "CSS": {
+        "duration": "2-3 weeks",
+        "difficulty": "Beginner",
+        "description": "Master CSS styling, Flexbox, Grid, and responsive design",
+        "resources": [
+          "CSS Tricks",
+          "Flexbox Froggy (Game)",
+          "Kevin Powell YouTube Channel"
+        ],
+        "topics": ["Selectors & Properties", "Flexbox & Grid", "Responsive Design", "Animations"]
+      },
+      "JavaScript": {
+        "duration": "6-8 weeks",
+        "difficulty": "Intermediate",
+        "description": "Learn JavaScript fundamentals, ES6+, DOM manipulation, async programming",
+        "resources": [
+          "JavaScript.info",
+          "Eloquent JavaScript (Book)",
+          "freeCodeCamp: JavaScript Algorithms"
+        ],
+        "topics": ["Variables & Functions", "DOM Manipulation", "ES6+ Features", "Async/Await & Promises"]
+      },
+      "React": {
+        "duration": "4-6 weeks",
+        "difficulty": "Intermediate",
+        "description": "Build modern web apps with React, hooks, and state management",
+        "resources": [
+          "React Official Documentation",
+          "Scrimba: Learn React",
+          "Full Stack Open (University of Helsinki)"
+        ],
+        "topics": ["Components & Props", "Hooks (useState, useEffect)", "React Router", "State Management"]
+      },
+      "Node.js": {
+        "duration": "4-5 weeks",
+        "difficulty": "Intermediate",
+        "description": "Build backend APIs with Node.js, Express, and RESTful services",
+        "resources": [
+          "Node.js Official Docs",
+          "The Odin Project: NodeJS",
+          "Traversy Media YouTube"
+        ],
+        "topics": ["Node Basics", "Express Framework", "REST APIs", "Authentication & Security"]
+      },
+      "Database": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Learn SQL and NoSQL databases (PostgreSQL, MongoDB)",
+        "resources": [
+          "PostgreSQL Tutorial",
+          "MongoDB University",
+          "Database Design Course (Udemy)"
+        ],
+        "topics": ["SQL Fundamentals", "Database Design", "MongoDB Basics", "ORMs (Sequelize, Mongoose)"]
+      }
+    }
+  },
+  "ML Engineer": {
+    "skills": ["Python", "Machine Learning", "TensorFlow", "Data Structures", "Statistics", "Deep Learning"],
+    "roadmap": {
+      "Python": {
+        "duration": "4-6 weeks",
+        "difficulty": "Beginner",
+        "description": "Python programming with focus on scientific computing libraries",
+        "resources": [
+          "Python for Data Science Handbook",
+          "Coursera: Python for Everybody",
+          "Real Python Tutorials"
+        ],
+        "topics": ["Python Basics", "NumPy & Pandas", "Object-Oriented Programming", "File I/O"]
+      },
+      "Machine Learning": {
+        "duration": "8-12 weeks",
+        "difficulty": "Advanced",
+        "description": "Learn ML algorithms, model training, evaluation, and deployment",
+        "resources": [
+          "Andrew Ng's Machine Learning (Coursera)",
+          "Hands-On Machine Learning (Book)",
+          "Fast.ai Practical ML Course"
+        ],
+        "topics": ["Supervised Learning", "Unsupervised Learning", "Model Evaluation", "Feature Engineering"]
+      },
+      "TensorFlow": {
+        "duration": "4-6 weeks",
+        "difficulty": "Advanced",
+        "description": "Build and deploy neural networks using TensorFlow and Keras",
+        "resources": [
+          "TensorFlow Official Tutorials",
+          "deeplearning.ai TensorFlow Specialization",
+          "TensorFlow in Practice (Coursera)"
+        ],
+        "topics": ["TensorFlow Basics", "Keras API", "Model Building", "Transfer Learning"]
+      },
+      "Data Structures": {
+        "duration": "6-8 weeks",
+        "difficulty": "Intermediate",
+        "description": "Master data structures and algorithms for efficient programming",
+        "resources": [
+          "LeetCode Practice Problems",
+          "Introduction to Algorithms (CLRS)",
+          "NeetCode YouTube Channel"
+        ],
+        "topics": ["Arrays & Linked Lists", "Trees & Graphs", "Hash Tables", "Algorithm Complexity"]
+      },
+      "Statistics": {
+        "duration": "6-8 weeks",
+        "difficulty": "Intermediate",
+        "description": "Statistical foundations for machine learning and data science",
+        "resources": [
+          "Statistics for Machine Learning",
+          "Khan Academy: Statistics",
+          "StatQuest with Josh Starmer"
+        ],
+        "topics": ["Probability Theory", "Statistical Inference", "Hypothesis Testing", "Bayesian Statistics"]
+      },
+      "Deep Learning": {
+        "duration": "8-10 weeks",
+        "difficulty": "Advanced",
+        "description": "Neural networks, CNNs, RNNs, and modern deep learning architectures",
+        "resources": [
+          "Deep Learning Specialization (Coursera)",
+          "Fast.ai Deep Learning Course",
+          "Deep Learning Book by Ian Goodfellow"
+        ],
+        "topics": ["Neural Networks", "CNNs for Computer Vision", "RNNs & LSTMs", "Transformers"]
+      }
+    }
+  },
+  "Data Scientist": {
+    "skills": ["Python", "R", "Machine Learning", "Statistics", "SQL", "Data Visualization", "Big Data"],
+    "roadmap": {
+      "Python": {
+        "duration": "4-6 weeks",
+        "difficulty": "Beginner",
+        "description": "Python for data science with pandas, numpy, scikit-learn",
+        "resources": [
+          "Python Data Science Handbook",
+          "DataCamp: Data Scientist with Python",
+          "Kaggle Learn Python"
+        ],
+        "topics": ["Python Fundamentals", "Pandas & NumPy", "Scikit-learn", "Jupyter Notebooks"]
+      },
+      "R": {
+        "duration": "3-4 weeks",
+        "difficulty": "Beginner",
+        "description": "R programming for statistical computing and graphics",
+        "resources": [
+          "R for Data Science (Book)",
+          "Swirl R Interactive Learning",
+          "DataCamp: R Programming"
+        ],
+        "topics": ["R Basics", "dplyr & tidyr", "ggplot2", "Statistical Modeling"]
+      },
+      "Machine Learning": {
+        "duration": "8-12 weeks",
+        "difficulty": "Advanced",
+        "description": "End-to-end ML pipeline from data prep to model deployment",
+        "resources": [
+          "Andrew Ng's ML Course",
+          "Kaggle Competitions",
+          "Applied ML Course (Columbia)"
+        ],
+        "topics": ["Regression & Classification", "Ensemble Methods", "Model Selection", "MLOps Basics"]
+      },
+      "Statistics": {
+        "duration": "6-8 weeks",
+        "difficulty": "Intermediate",
+        "description": "Advanced statistics for experimental design and inference",
+        "resources": [
+          "Statistical Inference (Coursera)",
+          "OpenIntro Statistics",
+          "Seeing Theory (Visual Stats)"
+        ],
+        "topics": ["Inferential Statistics", "A/B Testing", "Time Series Analysis", "Causal Inference"]
+      },
+      "SQL": {
+        "duration": "3-4 weeks",
+        "difficulty": "Beginner",
+        "description": "Advanced SQL for data extraction and manipulation",
+        "resources": [
+          "Mode Analytics SQL Tutorial",
+          "LeetCode SQL Problems",
+          "SQL for Data Scientists"
+        ],
+        "topics": ["Complex Queries", "Window Functions", "CTEs", "Query Optimization"]
+      },
+      "Data Visualization": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Create impactful visualizations and dashboards",
+        "resources": [
+          "Tableau Desktop Specialist",
+          "D3.js Documentation",
+          "Information is Beautiful"
+        ],
+        "topics": ["Visualization Theory", "Tableau/Power BI", "Python Plotting", "Dashboard Design"]
+      },
+      "Big Data": {
+        "duration": "4-6 weeks",
+        "difficulty": "Advanced",
+        "description": "Process large-scale data with Spark, Hadoop, and cloud platforms",
+        "resources": [
+          "Spark: The Definitive Guide",
+          "Google Cloud Big Data Courses",
+          "Databricks Academy"
+        ],
+        "topics": ["Apache Spark", "Distributed Computing", "Data Warehousing", "Cloud Platforms"]
+      }
+    }
+  },
+  "DevOps Engineer": {
+    "skills": ["Linux", "Docker", "Kubernetes", "CI/CD", "AWS", "Python", "Terraform"],
+    "roadmap": {
+      "Linux": {
+        "duration": "4-5 weeks",
+        "difficulty": "Beginner",
+        "description": "Linux command line, shell scripting, and system administration",
+        "resources": [
+          "Linux Journey",
+          "The Linux Command Line (Book)",
+          "OverTheWire: Bandit"
+        ],
+        "topics": ["Command Line Basics", "File System", "Shell Scripting", "Process Management"]
+      },
+      "Docker": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Containerization with Docker for application deployment",
+        "resources": [
+          "Docker Official Documentation",
+          "Docker Mastery (Udemy)",
+          "Play with Docker"
+        ],
+        "topics": ["Docker Basics", "Dockerfile", "Docker Compose", "Container Networking"]
+      },
+      "Kubernetes": {
+        "duration": "6-8 weeks",
+        "difficulty": "Advanced",
+        "description": "Container orchestration and management at scale",
+        "resources": [
+          "Kubernetes Official Docs",
+          "Kubernetes the Hard Way",
+          "KodeKloud Kubernetes Course"
+        ],
+        "topics": ["K8s Architecture", "Pods & Deployments", "Services & Ingress", "Helm Charts"]
+      },
+      "CI/CD": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Automate build, test, and deployment pipelines",
+        "resources": [
+          "Jenkins Documentation",
+          "GitHub Actions Tutorial",
+          "GitLab CI/CD Guide"
+        ],
+        "topics": ["Pipeline Design", "Jenkins/GitHub Actions", "Automated Testing", "Deployment Strategies"]
+      },
+      "AWS": {
+        "duration": "6-8 weeks",
+        "difficulty": "Intermediate",
+        "description": "Cloud infrastructure and services on Amazon Web Services",
+        "resources": [
+          "AWS Certified Solutions Architect",
+          "A Cloud Guru",
+          "AWS Free Tier Hands-on"
+        ],
+        "topics": ["EC2 & VPC", "S3 & IAM", "Load Balancers", "CloudFormation"]
+      },
+      "Python": {
+        "duration": "4-5 weeks",
+        "difficulty": "Beginner",
+        "description": "Python for automation, scripting, and infrastructure management",
+        "resources": [
+          "Automate the Boring Stuff",
+          "Python for DevOps",
+          "Real Python"
+        ],
+        "topics": ["Python Basics", "Scripting & Automation", "APIs", "Boto3 for AWS"]
+      },
+      "Terraform": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Infrastructure as Code for cloud resource management",
+        "resources": [
+          "Terraform Official Tutorial",
+          "HashiCorp Learn",
+          "Terraform Up & Running (Book)"
+        ],
+        "topics": ["HCL Syntax", "Providers & Resources", "State Management", "Modules"]
+      }
+    }
+  },
+  "Cybersecurity Analyst": {
+    "skills": ["Network Security", "Linux", "Python", "Ethical Hacking", "SIEM", "Cryptography"],
+    "roadmap": {
+      "Network Security": {
+        "duration": "5-6 weeks",
+        "difficulty": "Intermediate",
+        "description": "Network protocols, firewalls, IDS/IPS, and security architecture",
+        "resources": [
+          "CompTIA Network+",
+          "Cisco CCNA Security",
+          "Professor Messer Videos"
+        ],
+        "topics": ["TCP/IP", "Firewalls & VPNs", "Network Monitoring", "Intrusion Detection"]
+      },
+      "Linux": {
+        "duration": "4-5 weeks",
+        "difficulty": "Beginner",
+        "description": "Linux security, hardening, and forensics",
+        "resources": [
+          "Linux Security Fundamentals",
+          "OverTheWire Wargames",
+          "Linux Academy"
+        ],
+        "topics": ["Linux Basics", "File Permissions", "Security Hardening", "Log Analysis"]
+      },
+      "Python": {
+        "duration": "4-5 weeks",
+        "difficulty": "Beginner",
+        "description": "Python for security automation and scripting",
+        "resources": [
+          "Black Hat Python (Book)",
+          "Violent Python",
+          "Python for Cybersecurity"
+        ],
+        "topics": ["Python Basics", "Network Programming", "Security Scripts", "Automation"]
+      },
+      "Ethical Hacking": {
+        "duration": "8-10 weeks",
+        "difficulty": "Advanced",
+        "description": "Penetration testing, vulnerability assessment, and exploitation",
+        "resources": [
+          "CEH Certification",
+          "HackTheBox",
+          "TryHackMe",
+          "OSCP Course"
+        ],
+        "topics": ["Reconnaissance", "Exploitation", "Web App Security", "Post-Exploitation"]
+      },
+      "SIEM": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Security Information and Event Management tools (Splunk, ELK)",
+        "resources": [
+          "Splunk Fundamentals",
+          "ELK Stack Tutorial",
+          "SIEM Use Cases"
+        ],
+        "topics": ["Log Management", "Threat Detection", "Incident Response", "SIEM Tools"]
+      },
+      "Cryptography": {
+        "duration": "4-5 weeks",
+        "difficulty": "Advanced",
+        "description": "Encryption, hashing, PKI, and cryptographic protocols",
+        "resources": [
+          "Cryptography I (Coursera)",
+          "Practical Cryptography",
+          "CryptoHack"
+        ],
+        "topics": ["Symmetric Encryption", "Public Key Cryptography", "Hashing", "SSL/TLS"]
+      }
+    }
+  },
+  "Mobile App Developer": {
+    "skills": ["Java", "Kotlin", "Swift", "React Native", "UI/UX Design", "API Integration"],
+    "roadmap": {
+      "Java": {
+        "duration": "5-6 weeks",
+        "difficulty": "Beginner",
+        "description": "Java fundamentals for Android development",
+        "resources": [
+          "Java Programming Masterclass",
+          "Oracle Java Tutorials",
+          "Head First Java (Book)"
+        ],
+        "topics": ["Java Basics", "OOP Concepts", "Collections", "Exception Handling"]
+      },
+      "Kotlin": {
+        "duration": "3-4 weeks",
+        "difficulty": "Intermediate",
+        "description": "Modern Android development with Kotlin",
+        "resources": [
+          "Kotlin for Android Developers",
+          "Google Codelabs",
+          "Kotlin Official Docs"
+        ],
+        "topics": ["Kotlin Syntax", "Coroutines", "Android Components", "Jetpack Compose"]
+      },
+      "Swift": {
+        "duration": "4-5 weeks",
+        "difficulty": "Intermediate",
+        "description": "iOS development with Swift and SwiftUI",
+        "resources": [
+          "100 Days of Swift",
+          "Apple Developer Documentation",
+          "Hacking with Swift"
+        ],
+        "topics": ["Swift Basics", "UIKit", "SwiftUI", "iOS Architecture"]
+      },
+      "React Native": {
+        "duration": "4-6 weeks",
+        "difficulty": "Intermediate",
+        "description": "Cross-platform mobile development with React Native",
+        "resources": [
+          "React Native Documentation",
+          "The Complete React Native Course",
+          "Expo Documentation"
+        ],
+        "topics": ["React Basics", "Native Components", "Navigation", "State Management"]
+      },
+      "UI/UX Design": {
+        "duration": "3-4 weeks",
+        "difficulty": "Beginner",
+        "description": "Mobile UI/UX principles and design patterns",
+        "resources": [
+          "Google Material Design",
+          "Apple Human Interface Guidelines",
+          "Figma for Mobile Design"
+        ],
+        "topics": ["Design Principles", "Material Design", "Prototyping", "User Testing"]
+      },
+      "API Integration": {
+        "duration": "2-3 weeks",
+        "difficulty": "Intermediate",
+        "description": "REST APIs, authentication, and data synchronization",
+        "resources": [
+          "RESTful API Design",
+          "Retrofit for Android",
+          "Alamofire for iOS"
+        ],
+        "topics": ["REST APIs", "JSON Parsing", "Authentication", "Offline Storage"]
+      }
+    }
+  }
+}

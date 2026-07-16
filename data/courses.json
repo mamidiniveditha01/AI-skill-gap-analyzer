@@ -1,0 +1,560 @@
+{
+  "Python": [
+    {
+      "name": "Python for Everybody Specialization",
+      "platform": "Coursera",
+      "duration": "8 months",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/specializations/python"
+    },
+    {
+      "name": "Complete Python Bootcamp",
+      "platform": "Udemy",
+      "duration": "22 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/complete-python-bootcamp/"
+    },
+    {
+      "name": "Python Programming",
+      "platform": "freeCodeCamp",
+      "duration": "Self-paced",
+      "level": "Beginner",
+      "link": "https://www.freecodecamp.org/"
+    }
+  ],
+  "SQL": [
+    {
+      "name": "SQL for Data Science",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/learn/sql-for-data-science"
+    },
+    {
+      "name": "The Complete SQL Bootcamp",
+      "platform": "Udemy",
+      "duration": "9 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/the-complete-sql-bootcamp/"
+    },
+    {
+      "name": "SQL Tutorial",
+      "platform": "W3Schools",
+      "duration": "Self-paced",
+      "level": "Beginner",
+      "link": "https://www.w3schools.com/sql/"
+    }
+  ],
+  "Excel": [
+    {
+      "name": "Excel Skills for Business",
+      "platform": "Coursera",
+      "duration": "6 months",
+      "level": "Beginner to Advanced",
+      "link": "https://www.coursera.org/specializations/excel"
+    },
+    {
+      "name": "Microsoft Excel - Excel from Beginner to Advanced",
+      "platform": "Udemy",
+      "duration": "16 hours",
+      "level": "All Levels",
+      "link": "https://www.udemy.com/course/microsoft-excel-2013-from-beginner-to-advanced-and-beyond/"
+    }
+  ],
+  "Power BI": [
+    {
+      "name": "Microsoft Power BI Desktop for Business Intelligence",
+      "platform": "Udemy",
+      "duration": "12 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/microsoft-power-bi-up-running-with-power-bi-desktop/"
+    },
+    {
+      "name": "Data Analysis and Visualization with Power BI",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/learn/data-analysis-with-power-bi"
+    }
+  ],
+  "Statistics": [
+    {
+      "name": "Statistics with Python Specialization",
+      "platform": "Coursera",
+      "duration": "3 months",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/specializations/statistics-with-python"
+    },
+    {
+      "name": "Statistics for Data Science and Business Analysis",
+      "platform": "Udemy",
+      "duration": "5 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/statistics-for-data-science-and-business-analysis/"
+    }
+  ],
+  "Data Visualization": [
+    {
+      "name": "Data Visualization with Python",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/learn/python-for-data-visualization"
+    },
+    {
+      "name": "Tableau 2024 A-Z",
+      "platform": "Udemy",
+      "duration": "9 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/tableau10/"
+    }
+  ],
+  "HTML": [
+    {
+      "name": "HTML, CSS, and Javascript for Web Developers",
+      "platform": "Coursera",
+      "duration": "5 weeks",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/learn/html-css-javascript-for-web-developers"
+    },
+    {
+      "name": "HTML and CSS Tutorial",
+      "platform": "freeCodeCamp",
+      "duration": "Self-paced",
+      "level": "Beginner",
+      "link": "https://www.freecodecamp.org/"
+    }
+  ],
+  "CSS": [
+    {
+      "name": "Advanced CSS and Sass",
+      "platform": "Udemy",
+      "duration": "28 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/advanced-css-and-sass/"
+    },
+    {
+      "name": "CSS Complete Guide",
+      "platform": "freeCodeCamp",
+      "duration": "Self-paced",
+      "level": "Beginner to Advanced",
+      "link": "https://www.freecodecamp.org/"
+    }
+  ],
+  "JavaScript": [
+    {
+      "name": "The Complete JavaScript Course 2024",
+      "platform": "Udemy",
+      "duration": "69 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/the-complete-javascript-course/"
+    },
+    {
+      "name": "JavaScript Algorithms and Data Structures",
+      "platform": "freeCodeCamp",
+      "duration": "300 hours",
+      "level": "Intermediate",
+      "link": "https://www.freecodecamp.org/"
+    }
+  ],
+  "React": [
+    {
+      "name": "React - The Complete Guide 2024",
+      "platform": "Udemy",
+      "duration": "48 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/react-the-complete-guide-incl-redux/"
+    },
+    {
+      "name": "Front-End Development Libraries",
+      "platform": "freeCodeCamp",
+      "duration": "Self-paced",
+      "level": "Intermediate",
+      "link": "https://www.freecodecamp.org/"
+    }
+  ],
+  "Node.js": [
+    {
+      "name": "The Complete Node.js Developer Course",
+      "platform": "Udemy",
+      "duration": "35 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/the-complete-nodejs-developer-course-2/"
+    },
+    {
+      "name": "Backend Development and APIs",
+      "platform": "freeCodeCamp",
+      "duration": "Self-paced",
+      "level": "Intermediate",
+      "link": "https://www.freecodecamp.org/"
+    }
+  ],
+  "Database": [
+    {
+      "name": "Database Design and Basic SQL",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/learn/database-design"
+    },
+    {
+      "name": "MongoDB - The Complete Developer's Guide",
+      "platform": "Udemy",
+      "duration": "17 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/mongodb-the-complete-developers-guide/"
+    }
+  ],
+  "Machine Learning": [
+    {
+      "name": "Machine Learning Specialization",
+      "platform": "Coursera (Andrew Ng)",
+      "duration": "3 months",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/specializations/machine-learning-introduction"
+    },
+    {
+      "name": "Machine Learning A-Z",
+      "platform": "Udemy",
+      "duration": "44 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/machinelearning/"
+    }
+  ],
+  "TensorFlow": [
+    {
+      "name": "TensorFlow Developer Certificate",
+      "platform": "Coursera",
+      "duration": "4 months",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/professional-certificates/tensorflow-in-practice"
+    },
+    {
+      "name": "Complete TensorFlow 2 and Keras Deep Learning Bootcamp",
+      "platform": "Udemy",
+      "duration": "18 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/complete-tensorflow-2-and-keras-deep-learning-bootcamp/"
+    }
+  ],
+  "Data Structures": [
+    {
+      "name": "Data Structures and Algorithms Specialization",
+      "platform": "Coursera",
+      "duration": "6 months",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/specializations/data-structures-algorithms"
+    },
+    {
+      "name": "Master the Coding Interview: Data Structures + Algorithms",
+      "platform": "Udemy",
+      "duration": "19 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/master-the-coding-interview-data-structures-algorithms/"
+    }
+  ],
+  "Deep Learning": [
+    {
+      "name": "Deep Learning Specialization",
+      "platform": "Coursera (Andrew Ng)",
+      "duration": "5 months",
+      "level": "Advanced",
+      "link": "https://www.coursera.org/specializations/deep-learning"
+    },
+    {
+      "name": "PyTorch for Deep Learning Bootcamp",
+      "platform": "Udemy",
+      "duration": "26 hours",
+      "level": "Intermediate to Advanced",
+      "link": "https://www.udemy.com/course/pytorch-for-deep-learning-with-python-bootcamp/"
+    }
+  ],
+  "R": [
+    {
+      "name": "R Programming",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/learn/r-programming"
+    },
+    {
+      "name": "R Programming A-Z",
+      "platform": "Udemy",
+      "duration": "11 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/r-programming/"
+    }
+  ],
+  "Big Data": [
+    {
+      "name": "Big Data Specialization",
+      "platform": "Coursera",
+      "duration": "6 months",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/specializations/big-data"
+    },
+    {
+      "name": "Apache Spark with Python - Big Data",
+      "platform": "Udemy",
+      "duration": "11 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/spark-and-python-for-big-data-with-pyspark/"
+    }
+  ],
+  "Linux": [
+    {
+      "name": "Linux for Beginners",
+      "platform": "Udemy",
+      "duration": "7 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/linux-for-beginners-course/"
+    },
+    {
+      "name": "Linux Command Line Basics",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/learn/linux-command-line"
+    }
+  ],
+  "Docker": [
+    {
+      "name": "Docker Mastery: with Kubernetes +Swarm",
+      "platform": "Udemy",
+      "duration": "19 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/docker-mastery/"
+    },
+    {
+      "name": "Docker for Beginners",
+      "platform": "KodeKloud",
+      "duration": "Self-paced",
+      "level": "Beginner",
+      "link": "https://kodekloud.com/"
+    }
+  ],
+  "Kubernetes": [
+    {
+      "name": "Kubernetes for Absolute Beginners",
+      "platform": "KodeKloud",
+      "duration": "Self-paced",
+      "level": "Beginner",
+      "link": "https://kodekloud.com/"
+    },
+    {
+      "name": "Kubernetes Certified Application Developer",
+      "platform": "Udemy",
+      "duration": "13 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/certified-kubernetes-application-developer/"
+    }
+  ],
+  "CI/CD": [
+    {
+      "name": "Jenkins, From Zero To Hero",
+      "platform": "Udemy",
+      "duration": "11 hours",
+      "level": "Beginner to Intermediate",
+      "link": "https://www.udemy.com/course/jenkins-from-zero-to-hero/"
+    },
+    {
+      "name": "GitHub Actions - The Complete Guide",
+      "platform": "Udemy",
+      "duration": "7 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/github-actions-the-complete-guide/"
+    }
+  ],
+  "AWS": [
+    {
+      "name": "AWS Certified Solutions Architect - Associate",
+      "platform": "Udemy",
+      "duration": "27 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/"
+    },
+    {
+      "name": "AWS Fundamentals Specialization",
+      "platform": "Coursera",
+      "duration": "4 months",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/specializations/aws-fundamentals"
+    }
+  ],
+  "Terraform": [
+    {
+      "name": "Terraform for Beginners",
+      "platform": "KodeKloud",
+      "duration": "Self-paced",
+      "level": "Beginner",
+      "link": "https://kodekloud.com/"
+    },
+    {
+      "name": "HashiCorp Certified: Terraform Associate",
+      "platform": "Udemy",
+      "duration": "12 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/terraform-beginner-to-advanced/"
+    }
+  ],
+  "Network Security": [
+    {
+      "name": "CompTIA Security+ Certification",
+      "platform": "Udemy",
+      "duration": "20 hours",
+      "level": "Beginner to Intermediate",
+      "link": "https://www.udemy.com/course/securityplus/"
+    },
+    {
+      "name": "Cybersecurity Fundamentals",
+      "platform": "Coursera",
+      "duration": "4 months",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/specializations/cyber-security"
+    }
+  ],
+  "Ethical Hacking": [
+    {
+      "name": "The Complete Ethical Hacking Course",
+      "platform": "Udemy",
+      "duration": "15 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/learn-ethical-hacking-from-scratch/"
+    },
+    {
+      "name": "Penetration Testing and Ethical Hacking",
+      "platform": "Cybrary",
+      "duration": "Self-paced",
+      "level": "Intermediate",
+      "link": "https://www.cybrary.it/"
+    }
+  ],
+  "SIEM": [
+    {
+      "name": "Splunk Fundamentals",
+      "platform": "Splunk Education",
+      "duration": "Self-paced",
+      "level": "Beginner",
+      "link": "https://education.splunk.com/"
+    },
+    {
+      "name": "Security Information and Event Management",
+      "platform": "Udemy",
+      "duration": "8 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/siem-splunk/"
+    }
+  ],
+  "Cryptography": [
+    {
+      "name": "Cryptography I",
+      "platform": "Coursera (Stanford)",
+      "duration": "7 weeks",
+      "level": "Advanced",
+      "link": "https://www.coursera.org/learn/crypto"
+    },
+    {
+      "name": "Applied Cryptography",
+      "platform": "Udemy",
+      "duration": "10 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/cryptography-course/"
+    }
+  ],
+  "Java": [
+    {
+      "name": "Java Programming Masterclass",
+      "platform": "Udemy",
+      "duration": "80 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/java-the-complete-java-developer-course/"
+    },
+    {
+      "name": "Object Oriented Programming in Java",
+      "platform": "Coursera",
+      "duration": "6 weeks",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/learn/object-oriented-java"
+    }
+  ],
+  "Kotlin": [
+    {
+      "name": "Kotlin for Android Development",
+      "platform": "Udemy",
+      "duration": "32 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/kotlin-android-developer-masterclass/"
+    },
+    {
+      "name": "Kotlin for Java Developers",
+      "platform": "Coursera",
+      "duration": "5 weeks",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/learn/kotlin-for-java-developers"
+    }
+  ],
+  "Swift": [
+    {
+      "name": "iOS & Swift - The Complete iOS App Development Bootcamp",
+      "platform": "Udemy",
+      "duration": "60 hours",
+      "level": "Beginner to Advanced",
+      "link": "https://www.udemy.com/course/ios-13-app-development-bootcamp/"
+    },
+    {
+      "name": "Swift Programming",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/learn/swift-programming"
+    }
+  ],
+  "React Native": [
+    {
+      "name": "The Complete React Native + Hooks Course",
+      "platform": "Udemy",
+      "duration": "38 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/the-complete-react-native-and-redux-course/"
+    },
+    {
+      "name": "React Native Specialization",
+      "platform": "Coursera",
+      "duration": "3 months",
+      "level": "Intermediate",
+      "link": "https://www.coursera.org/specializations/react-native"
+    }
+  ],
+  "UI/UX Design": [
+    {
+      "name": "Google UX Design Professional Certificate",
+      "platform": "Coursera",
+      "duration": "6 months",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/professional-certificates/google-ux-design"
+    },
+    {
+      "name": "UI/UX Design Bootcamp",
+      "platform": "Udemy",
+      "duration": "13 hours",
+      "level": "Beginner",
+      "link": "https://www.udemy.com/course/ui-ux-web-design-using-adobe-xd/"
+    }
+  ],
+  "API Integration": [
+    {
+      "name": "REST APIs with Flask and Python",
+      "platform": "Udemy",
+      "duration": "17 hours",
+      "level": "Intermediate",
+      "link": "https://www.udemy.com/course/rest-api-flask-and-python/"
+    },
+    {
+      "name": "API Design and Fundamentals",
+      "platform": "Coursera",
+      "duration": "4 weeks",
+      "level": "Beginner",
+      "link": "https://www.coursera.org/learn/api-design"
+    }
+  ]
+}

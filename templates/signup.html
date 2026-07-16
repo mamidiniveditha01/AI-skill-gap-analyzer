@@ -1,0 +1,69 @@
+{% extends "auth_base.html" %}
+{% import '_icons.html' as icons %}
+
+{% block title %}Sign Up · AI Skill Gap Analyzer{% endblock %}
+{% block showcase_headline %}Start your skill quest today 🎓{% endblock %}
+{% block showcase_lead %}Create a free account to save your skill match, roadmap, and achievements as you grow.{% endblock %}
+
+{% block content %}
+<span class="eyebrow">{{ icons.icon('star', size=16) }} New player</span>
+<h1>Create your account</h1>
+<p class="sub">Takes less than a minute — no credit card, no fuss.</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+    {{ icons.icon('warning' if category == 'error' else 'check', size=18) }}
+    <span>{{ message }}</span>
+  </div>
+  {% endfor %}
+{% endwith %}
+
+<form method="POST" action="{{ url_for('signup') }}" novalidate>
+    <div class="field">
+        <label for="name">Full name</label>
+        <div class="input-wrap">
+            {{ icons.icon('user', size=18) }}
+            <input type="text" name="name" id="name" placeholder="Ada Lovelace" value="{{ name }}" required autofocus>
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+            {{ icons.icon('mail', size=18) }}
+            <input type="email" name="email" id="email" placeholder="you@example.com" value="{{ email }}" required>
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+            {{ icons.icon('lock', size=18) }}
+            <input type="password" name="password" id="password" placeholder="At least 6 characters" required minlength="6">
+            <button type="button" class="toggle-visibility" data-target="password" aria-label="Show password">
+                {{ icons.icon('eye', size=18) }}
+                {{ icons.icon('eye-off', class='icon-off', size=18) }}
+            </button>
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="confirm_password">Confirm password</label>
+        <div class="input-wrap">
+            {{ icons.icon('lock', size=18) }}
+            <input type="password" name="confirm_password" id="confirm_password" placeholder="Repeat password" required minlength="6">
+            <button type="button" class="toggle-visibility" data-target="confirm_password" aria-label="Show password">
+                {{ icons.icon('eye', size=18) }}
+                {{ icons.icon('eye-off', class='icon-off', size=18) }}
+            </button>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">
+        {{ icons.icon('rocket', size=18) }} Create Account
+    </button>
+</form>
+
+<p class="auth-switch">Already a player? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

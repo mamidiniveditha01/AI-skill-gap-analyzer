@@ -1,0 +1,244 @@
+/* ============================================================
+   AI Skill Gap Analyzer — Base design tokens & global shell
+   Flat cartoon-sticker system: thick outlines + offset shadows.
+   No gradients anywhere, per design brief.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  /* palette */
+  --ink: #1b2a3b;
+  --ink-soft: #3b4d61;
+  --blue: #2f6fed;
+  --blue-dark: #1f4fc4;
+  --teal: #14b8a6;
+  --teal-dark: #0e8f81;
+  --yellow: #ffc93c;
+  --yellow-dark: #e6a800;
+  --red: #ef5b5b;
+  --white: #ffffff;
+
+  /* glass surfaces */
+  --glass-strong: rgba(255, 255, 255, 0.5);
+  --glass-mid: rgba(255, 255, 255, 0.35);
+  --glass-soft: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.4);
+
+  /* cartoon outline + shadow */
+  --outline: 3px solid var(--ink);
+  --shadow-flat: 5px 5px 0 rgba(20, 28, 40, 0.28);
+  --shadow-flat-sm: 3px 3px 0 rgba(20, 28, 40, 0.24);
+  --shadow-lift: 8px 10px 0 rgba(20, 28, 40, 0.3);
+
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --font-display: 'Baloo 2', 'Segoe UI Rounded', system-ui, sans-serif;
+  --font-body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Fixed global background image, identical on every page */
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url('../images/backgrounds/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.app-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 18, 28, 0.58); /* flat dark overlay, no gradient */
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+}
+
+p { margin: 0 0 0.75em; line-height: 1.55; }
+
+a { color: var(--blue-dark); text-decoration: none; }
+
+button { font-family: var(--font-body); cursor: pointer; }
+
+::selection { background: var(--yellow); color: var(--ink); }
+
+/* ---------- glass / cartoon card base ---------- */
+.card {
+  background: var(--glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: var(--outline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-flat);
+  padding: 28px;
+}
+
+.glass-panel {
+  background: var(--glass-soft);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  border: var(--outline);
+  box-shadow: var(--shadow-flat-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 rgba(20, 28, 40, 0.28);
+}
+
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 rgba(20, 28, 40, 0.28);
+}
+
+.btn-primary { background: var(--blue); color: var(--white); }
+.btn-teal { background: var(--teal); color: var(--white); }
+.btn-yellow { background: var(--yellow); color: var(--ink); }
+.btn-block { width: 100%; }
+.btn-ghost { background: transparent; box-shadow: none; }
+.btn-ghost:hover { box-shadow: none; transform: none; background: rgba(255,255,255,0.5); }
+
+.btn[disabled] { opacity: 0.6; cursor: not-allowed; transform: none !important; box-shadow: var(--shadow-flat-sm) !important; }
+
+/* ---------- form fields ---------- */
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border: var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-flat-sm);
+  padding: 0 14px;
+}
+
+.input-wrap .icon { color: var(--ink-soft); flex-shrink: 0; }
+
+.input-wrap input,
+.input-wrap select {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  padding: 13px 10px;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.input-wrap button.toggle-visibility {
+  background: none;
+  border: none;
+  padding: 6px;
+  color: var(--ink-soft);
+  display: flex;
+}
+
+.toggle-visibility .icon-off { display: none; }
+.toggle-visibility.is-showing .icon { display: none; }
+.toggle-visibility.is-showing .icon-off { display: block; }
+
+.field small.hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+/* ---------- flash / alert banners ---------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: var(--radius-md);
+  border: var(--outline);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.alert-error { background: #ffe1e1; color: #8a1f1f; }
+.alert-success { background: #d9f7ec; color: #0e6b52; }
+.alert .icon { flex-shrink: 0; margin-top: 2px; }
+
+/* ---------- scrollbar (subtle) ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.25); border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- utility ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--white);
+}
+
+@media (max-width: 720px) {
+  .card { padding: 20px; border-radius: var(--radius-md); }
+}

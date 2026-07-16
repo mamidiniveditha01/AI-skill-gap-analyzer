@@ -1,0 +1,186 @@
+/* ============================================================
+   Auth pages: login / signup / forgot-password / reset-password
+   Split-screen: illustration showcase left, glass form card right.
+   ============================================================ */
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.auth-grid {
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* ---------- left showcase panel ---------- */
+.auth-showcase {
+  position: relative;
+  border: var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--glass-soft);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-lift);
+  padding: 40px 36px;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.auth-showcase .brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.auth-showcase .brand-mark .icon { color: var(--yellow); }
+
+.auth-showcase h2 {
+  color: var(--white);
+  font-size: 2.1rem;
+  margin-top: 20px;
+}
+
+.auth-showcase p.lead {
+  color: rgba(255,255,255,0.86);
+  font-size: 1.02rem;
+  max-width: 420px;
+}
+
+.showcase-illustration {
+  position: absolute;
+  right: -20px;
+  bottom: -10px;
+  width: 230px;
+  filter: drop-shadow(4px 8px 0 rgba(0,0,0,0.25));
+}
+
+.showcase-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.showcase-stat {
+  background: rgba(255,255,255,0.9);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-flat-sm);
+}
+
+.showcase-stat .icon { color: var(--blue); flex-shrink: 0; }
+
+/* ---------- right form card ---------- */
+.auth-card {
+  border: var(--outline);
+  border-radius: var(--radius-lg);
+  background: var(--glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-lift);
+  padding: 40px 36px;
+  animation: auth-pop 0.45s cubic-bezier(.22, .68, .18, 1);
+}
+
+@keyframes auth-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.auth-card .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal-dark);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.auth-card h1 {
+  font-size: 1.9rem;
+  margin-top: 8px;
+}
+
+.auth-card .sub {
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.auth-card form { margin-top: 4px; }
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 22px;
+  font-size: 0.88rem;
+}
+
+.auth-links a { font-weight: 600; }
+.auth-links a:hover { text-decoration: underline; }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.auth-switch a { font-weight: 700; color: var(--blue-dark); }
+
+.reset-link-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 2px dashed var(--teal-dark);
+  border-radius: var(--radius-md);
+  background: #eafcf7;
+  word-break: break-all;
+  font-size: 0.85rem;
+}
+
+.reset-link-box a { font-weight: 700; }
+
+.back-to-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .auth-grid { grid-template-columns: 1fr; }
+  .auth-showcase { min-height: 280px; }
+  .showcase-illustration { width: 150px; opacity: 0.9; }
+}
+
+@media (max-width: 480px) {
+  .auth-card, .auth-showcase { padding: 26px 22px; }
+}
