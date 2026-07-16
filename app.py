@@ -29,28 +29,28 @@ except ImportError:
 # Initialize Flask application
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max
-app.config['UPLOAD_FOLDER'] = 'uploads'
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-skill-gap-analyzer-secret-key')
 
-# Create uploads folder
-if not os.path.exists('uploads'):
-    os.makedirs('uploads')
-
-# User account store (JSON file, keyed by lowercase email)
+# User account store (JSON file, keyed by lowercase email).
+# Reads/writes are best-effort: on read-only filesystems (e.g. serverless
+# platforms like Vercel) accounts won't persist, but the app must not crash.
 users_data_path = os.path.join(os.path.dirname(__file__), "data", "users.json")
-if not os.path.exists(users_data_path):
-    with open(users_data_path, 'w', encoding='utf-8') as f:
-        json.dump({}, f)
 
 reset_serializer = URLSafeTimedSerializer(app.secret_key)
 
 def load_users():
-    with open(users_data_path, encoding='utf-8') as f:
-        return json.load(f)
+    try:
+        with open(users_data_path, encoding='utf-8') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
 def save_users(users):
-    with open(users_data_path, 'w', encoding='utf-8') as f:
-        json.dump(users, f, indent=2)
+    try:
+        with open(users_data_path, 'w', encoding='utf-8') as f:
+            json.dump(users, f, indent=2)
+    except OSError:
+        pass
 
 def login_required(view_func):
     @wraps(view_func)
